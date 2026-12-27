@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionAI — Object Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+<div class="shell">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-icon">◈</div><div><b>VISION<span>AI</span></b><small>COMPUTER VISION STUDIO</small></div></div>
+  <div class="nav-label">WORKSPACE</div><a class="nav active" href="/">▦ <span>Detection Studio</span></a><a class="nav" href="#history">◷ <span>Scan History</span></a>
+  <div class="side-bottom"><div class="status-dot"></div><div><b>AI Engine Online</b><small>YOLO · Local inference</small></div></div>
+ </aside>
+ <main class="main">
+  <header><div><div class="eyebrow">COMPUTER VISION / DASHBOARD</div><h1>Object Detection <span>Studio</span></h1><p class="sub">Detect, analyze and inspect objects in images or live video.</p></div><div class="model-pill"><i></i> YOLOv8 · READY</div></header>
+  <section class="stats">
+   <div class="stat"><small>TOTAL SCANS</small><strong>{{ total_scans }}</strong><span>Saved image analyses</span></div>
+   <div class="stat"><small>OBJECTS DETECTED</small><strong>{{ total_objects }}</strong><span>Across saved scans</span></div>
+   <div class="stat"><small>DETECTION MODEL</small><strong class="model-name">YOLOv8n</strong><span>80 COCO object classes</span></div>
+  </section>
+  <section class="workspace">
+   <div class="panel input-panel">
+    <div class="panel-head"><div><div class="eyebrow">01 / INPUT SOURCE</div><h2>Choose your source</h2></div><span class="tag">IMAGE OR CAMERA</span></div>
+    <div class="tabs"><button class="tab selected" data-tab="upload">↑ Upload image</button><button class="tab" data-tab="camera">◎ Live camera</button></div>
+    <div id="uploadArea">
+     <label class="dropzone" for="fileInput"><div class="upload-icon">↥</div><b>Drop an image here</b><span>or click to browse your files</span><small>JPG, PNG, WEBP · Max 20 MB</small></label>
+     <input id="fileInput" type="file" accept="image/*" hidden>
+     <div id="fileName" class="filename"></div>
+     <button id="detectBtn" class="primary" disabled>Run object detection <span>→</span></button>
+    </div>
+    <div id="cameraArea" class="hidden">
+     <div class="camera-frame"><video id="video" autoplay playsinline muted></video><div class="camera-overlay">LIVE FEED</div></div>
+     <div class="camera-actions"><button id="startCamera" class="primary">Start camera</button><button id="stopCamera" class="secondary" disabled>Stop</button></div>
+     <p class="hint">Camera access requires browser permission. Live frames are processed locally by this app and are not saved to history.</p>
+    </div>
+    <div class="settings"><div><label for="confidence">Confidence threshold</label><b id="confidenceValue">35%</b></div><input id="confidence" type="range" min="10" max="90" value="35"><p>Higher values reduce low-confidence detections.</p></div>
+   </div>
+   <div class="panel result-panel">
+    <div class="panel-head"><div><div class="eyebrow">02 / ANALYSIS OUTPUT</div><h2>Detection results</h2></div><span id="resultStatus" class="tag muted">AWAITING INPUT</span></div>
+    <div id="emptyState" class="empty"><div class="target">◎</div><b>Your results will appear here</b><span>Upload an image or start your camera to begin.</span></div>
+    <div id="loading" class="empty hidden"><div class="loader"></div><b>Analyzing image…</b><span>Running inference with YOLO model.</span></div>
+    <div id="resultContent" class="hidden"><img id="resultImage" class="result-image"><div class="result-summary"><div><small>OBJECTS FOUND</small><strong id="objectTotal">0</strong></div><div id="objectBreakdown" class="breakdown"></div></div><div class="object-list" id="objectList"></div></div>
+   </div>
+  </section>
+  <section class="panel history" id="history"><div class="panel-head"><div><div class="eyebrow">03 / DATABASE</div><h2>Recent scans</h2></div><span class="tag">LATEST 6</span></div>
+   {% if recent %}<div class="history-grid">{% for item in recent %}<div class="history-item"><img src="{{ url_for('static', filename=item['image_path']) }}" alt="Detection result"><div><b>{{ item['total_objects'] }} objects</b><small>{{ item['created_at'] }} · {{ item['source'] }}</small></div></div>{% endfor %}</div>{% else %}<div class="history-empty">No saved scans yet. Your uploaded-image results will appear here.</div>{% endif %}
+  </section>
+  <footer><span>VISIONAI / OBJECT DETECTION SYSTEM</span><span>BUILT WITH PYTHON + YOLO + FLASK</span></footer>
+ </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<section class="founder-section" id="founder">
+    <div class="founder-card">
+        <img src="{{ url_for('static', filename='images/shivraj.jpg') }}"
+     alt="Shivraj Phadtare"
+     class="founder-photo">
+
+        <p class="founder-label">MEET THE FOUNDER</p>
+
+        <h2>Shivraj Phadtare</h2>
+
+        <h3>Founder & Developer of VisionAI</h3>
+
+        <p>
+            Passionate about Artificial Intelligence,
+            Machine Learning and Computer Vision.
+            Building innovative AI solutions through
+            technology and creativity.
+        </p>
+
+        <div class="founder-skills">
+            <span>Python</span>
+            <span>AI / ML</span>
+            <span>Computer Vision</span>
+            <span>Flask</span>
+        </div>
+    </div>
+</section>
+
+</body></html>
